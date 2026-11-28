@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulación de la app · CosechaDirecta GT</title>
+<meta name="description" content="Prototipo funcional de CosechaDirecta GT: app del consumidor, WhatsApp del productor, punto de acopio y panel de control.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="index.html" title="Volver al sitio"><img src="assets/img/logo-icon.svg" alt=""><span>Cosecha<b>Directa</b>&nbsp;GT</span></a>
+  <span class="tagdemo">Simulación del prototipo</span>
+  <a class="back" href="index.html">← <span class="long">Volver al </span>sitio</a>
+</header>
+
+<div class="stagebar">
+  <div class="stages" id="stages"></div>
+  <div class="stage-actions">
+    <button class="sbtn primary" id="nextStage">Avanzar al siguiente día →</button>
+    <button class="sbtn" id="resetDemo" title="Volver a empezar la demo">↺ Reiniciar</button>
+  </div>
+</div>
+
+<nav class="roles" role="tablist" aria-label="Vistas de la simulación">
+  <button role="tab" class="on" data-view="consumidor">📱 <span>App del consumidor</span></button>
+  <button role="tab" data-view="productor">💬 <span>Productor (WhatsApp)</span></button>
+  <button role="tab" data-view="acopio">⚖️ <span>Punto de acopio</span></button>
+  <button role="tab" data-view="panel">📊 <span>Panel de control</span></button>
+</nav>
+
+<main>
+  <!-- CONSUMIDOR -->
+  <section class="view on" id="v-consumidor">
+    <div class="split">
+      <aside class="explain">
+        <h2>App del consumidor</h2>
+        <p>Así compra Andrea desde su celular. Probá:</p>
+        <ol>
+          <li>Filtrá el catálogo y abrí un producto.</li>
+          <li>Tocá <b>Ver trazabilidad</b> para ver el QR del productor.</li>
+          <li>Agregá productos, elegí entrega y pago, y confirmá.</li>
+          <li>Cambiá a <b>Panel de control</b>: tu pedido aparece en tiempo real.</li>
+        </ol>
+        <p class="hint">La preventa solo acepta pedidos de lunes a miércoles. Usá <b>Avanzar al siguiente día</b> para seguir tu pedido hasta el sábado.</p>
+      </aside>
+      <div class="phone"><div class="notch"></div><div class="screen" id="cScreen"></div><nav class="tabbar" id="cTabs"></nav></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOR -->
+  <section class="view" id="v-productor">
+    <div class="split">
+      <aside class="explain">
+        <h2>Productor por WhatsApp</h2>
+        <p>El productor no instala ninguna app: habla con el bot de su cooperativa.</p>
+        <label class="lbl" for="prodSel">Simular como:</label>
+        <select id="prodSel"></select>
+        <ol>
+          <li><b>Publicar cosecha</b>: elige producto y cantidad.</li>
+          <li><b>Mandar audio</b>: simula un mensaje de voz.</li>
+          <li><b>¿Cuánto vendí?</b>: lo vendido en la preventa y cuánto cobrará.</li>
+        </ol>
+        <p class="hint">Lo que publique aparece en el catálogo del consumidor.</p>
+      </aside>
+      <div class="phone wa"><div class="notch"></div>
+        <div class="wa-head"><div class="wa-av">🌱</div><div><b>CosechaDirecta · Acopio</b><small id="waSub">en línea</small></div></div>
+        <div class="wa-chat" id="waChat"></div>
+        <div class="wa-quick" id="waQuick"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACOPIO -->
+  <section class="view" id="v-acopio">
+    <div class="wide">
+      <div class="vhead"><div><h2>Punto de acopio · Cooperativa aliada</h2><p>El jueves cada productor entrega lo vendido, se pesa, se revisa, se etiqueta con QR y <b>cobra en el momento</b>.</p></div><div id="acopioInfo" class="chip-info"></div></div>
+      <div class="acopio-grid" id="acopioList"></div>
+    </div>
+  </section>
+
+  <!-- PANEL -->
+  <section class="view" id="v-panel">
+    <div class="wide">
+      <div class="vhead"><div><h2>Panel de control</h2><p>Lo que ve el equipo de CosechaDirecta GT durante la semana. Las semanas anteriores son datos simulados del piloto.</p></div></div>
+      <div class="kpi-row" id="kpis"></div>
+      <div class="dash-grid">
+        <div class="panel span2">
+          <div class="ph-title"><h3>Ventas por semana (Q)</h3><span class="muted">Piloto · semanas 1–8</span></div>
+          <div class="chart" id="chartWeeks"></div>
+          <details class="tview"><summary>Ver como tabla</summary><div id="tblWeeks"></div></details>
+        </div>
+        <div class="panel">
+          <div class="ph-title"><h3>¿A dónde va cada Q100?</h3></div>
+          <div id="splitBar"></div>
+          <div class="compare" id="compare"></div>
+        </div>
+        <div class="panel span2">
+          <div class="ph-title"><h3>Pedidos de la semana</h3><span class="muted" id="ordCount"></span></div>
+          <div class="tablewrap"><table class="tbl" id="tblOrders"></table></div>
+        </div>
+        <div class="panel">
+          <div class="ph-title"><h3>Preventa por producto</h3><span class="muted">vendido / ofrecido</span></div>
+          <div id="stockBars"></div>
+        </div>
+        <div class="panel span3">
+          <div class="ph-title"><h3>Productores</h3><span class="muted">pago en el acopio</span></div>
+          <div class="tablewrap"><table class="tbl" id="tblProd"></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox"><button class="mclose" aria-label="Cerrar">×</button><div id="mbody"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
