@@ -224,7 +224,7 @@
       mine.forEach(o => {
         h += `<div class="ordcard"><div class="h"><span>#${o.id}</span><span>${q2(o.total)}</span></div>
           <div class="muted" style="font-size:13px">${o.items.map(i => i.qty + ' ' + P(i.pid).name.toLowerCase()).join(', ')}</div>
-          <div class="track">${STAGES.map((s, i) => `<div class="${i < S.stage ? 'ok' : i === S.stage ? 'cur' : ''}">${s.st}${i === S.stage ? ' · ' + s.d : ''}</div>`).join('')}</div>
+          <div class="track">${STAGES.map((s, i) => { const done = i < S.stage || S.stage === STAGES.length - 1; return `<div class="${done ? 'ok' : i === S.stage ? 'cur' : ''}">${s.st}${i === S.stage ? ' · ' + s.d : ''}${done && i === STAGES.length - 1 ? ' ✓' : ''}</div>`; }).join('')}</div>
           ${S.stage >= 2 ? `<button class="trace" data-trace="${o.items[0].pid}">${qrSVG(o.items[0].pid + P(o.items[0].pid).prod, 44)}<span><b>Escanear QR de tu ${esc(P(o.items[0].pid).name.toLowerCase())}</b></span></button>` : ''}</div>`;
       });
     }
@@ -373,7 +373,7 @@
     if (b.dataset.pay) { const pr = PR(b.dataset.pay); S.acopio[b.dataset.pay] = 'paid'; save(); toast(`💵 ${pr.name} cobró ${q2(producerSales(pr.id).payout)} en el momento.`); renderAll(); }
     if (b.dataset.lbl) {
       const pr = PR(b.dataset.lbl), x = producerSales(pr.id).lines[0];
-      modal(`<h3>🏷️ Etiqueta de trazabilidad</h3><div class="label"><div class="lh"><img src="assets/img/logo-icon.svg" alt="">Cosecha<span style="color:#F2A900">Directa</span>&nbsp;GT</div>
+      modal(`<h3>🏷️ Etiqueta de trazabilidad</h3><div class="label"><div class="lh"><img src="assets/img/logo-icon.svg" alt=""><span>Cosecha<span style="color:#F2A900">Directa</span>&nbsp;GT</span></div>
         <div class="lb">${qrSVG(x.p.id + pr.id, 110)}<div><b>${esc(x.p.name)}</b><br>${esc(pr.name)}<br>${esc(pr.place)}<br>Cosecha: jueves de esta semana<br>Lote: ${pr.id.toUpperCase()}-${String(1000 + x.qty).slice(-3)}</div></div>
         <p class="muted" style="font-size:12px;margin:10px 0 0">Escaneá y conocé quién cultivó tus alimentos</p></div>
         <button class="abtn g" onclick="window.print()">🖨️ Imprimir</button>`);
